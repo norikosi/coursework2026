@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026生活健康論 第4回 課題提出フォーム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease-in-out;
+        }
+        .drop-zone.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.01);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Header Section -->
+        <header class="bg-blue-700 p-8 text-white text-center">
+            <h1 class="text-2xl font-bold tracking-tight">2026生活健康論 第4回</h1>
+            <h2 class="text-xl font-medium mt-1">課題提出フォーム</h2>
+            <p class="mt-3 opacity-80 text-sm">自分の健康に影響した物・人・環境について</p>
+        </header>
+
+        <!-- Form Section -->
+        <form id="submissionForm" class="p-8 space-y-6">
+            <!-- Student ID & Name -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="studentId" class="block text-sm font-semibold text-gray-700 mb-1">学籍番号 (半角7桁)</label>
+                    <input type="text" id="studentId" name="studentId" required 
+                        placeholder="例: 1234567"
+                        pattern="\d{7}"
+                        maxlength="7"
+                        title="半角数字7桁で入力してください"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+                    <p class="mt-1 text-xs text-gray-500">半角数字のみで入力してください</p>
+                </div>
+                <div>
+                    <label for="userName" class="block text-sm font-semibold text-gray-700 mb-1">氏名</label>
+                    <input type="text" id="userName" name="userName" required placeholder="例: 山田 太郎"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+                </div>
+            </div>
+
+            <!-- Image Upload Section -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    自分の健康に影響した物・人・環境の写真
+                </label>
+                <div id="dropZone" class="drop-zone rounded-xl p-8 text-center cursor-pointer hover:bg-gray-50 bg-gray-50/50">
+                    <input type="file" id="imageInput" name="assignmentImage" accept="image/*" class="hidden" aria-label="写真を選択">
+                    <div id="uploadPlaceholder">
+                        <div class="mb-3 text-gray-400">
+                            <svg class="mx-auto h-12 w-12" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <p class="text-gray-600 font-medium">クリックして写真を選択</p>
+                        <p class="text-gray-500 text-sm">または、ここにドラッグ＆ドロップ</p>
+                        <p class="text-xs text-gray-400 mt-2">PNG, JPG, GIF (最大 5MB)</p>
+                    </div>
+                    <!-- Image Preview -->
+                    <div id="previewContainer" class="hidden">
+                        <img id="imagePreview" src="" alt="Preview" class="max-h-64 mx-auto rounded-lg shadow-md mb-3">
+                        <button type="button" id="removeImage" class="text-red-500 text-sm font-bold hover:text-red-700 flex items-center justify-center w-full focus:outline-none">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            写真を変更する
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div>
+                <label for="description" class="block text-sm font-semibold text-gray-700 mb-1">写真の説明</label>
+                <textarea id="description" name="description" required rows="4" placeholder="なぜこの写真が自分の健康に影響を与えたのか、具体的に説明してください。"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn"
+                class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded-lg transition-all shadow-lg active:transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                課題を提出する
+            </button>
+        </form>
+
+        <!-- Success Message Section -->
+        <div id="successMessage" class="hidden p-12 text-center animate-fade-in">
+            <div class="mb-6 text-green-500">
+                <svg class="mx-auto h-20 w-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">提出が完了しました</h2>
+            <p class="text-gray-600 mt-3 text-lg">2026生活健康論 第4回課題を受け付けました。<br>お疲れ様でした。</p>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+                <button onclick="window.location.reload()" class="text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                    別の課題を提出する
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('submissionForm');
+        const dropZone = document.getElementById('dropZone');
+        const imageInput = document.getElementById('imageInput');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const removeImage = document.getElementById('removeImage');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Drag and drop event handlers
+        dropZone.addEventListener('click', () => imageInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('active');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('active');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('active');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        /**
+         * Process and display the selected image file
+         * @param {File} file 
+         */
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('画像ファイルを選択してください。');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                alert('ファイルサイズが大きすぎます（5MBまで）。');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                uploadPlaceholder.classList.add('hidden');
+                previewContainer.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        removeImage.addEventListener('click', (e) => {
+            e.stopPropagation();
+            imageInput.value = '';
+            uploadPlaceholder.classList.remove('hidden');
+            previewContainer.classList.add('hidden');
+            imagePreview.src = '';
+        });
+
+        /**
+         * Handle form submission
+         */
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!imagePreview.src) {
+                alert('写真をアップロードしてください。');
+                return;
+            }
+
+            // UI feedback for submission
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                送信中...
+            `;
+
+            // Simulated network request delay
+            setTimeout(() => {
+                const formData = {
+                    submittedAt: new Date().toLocaleString('ja-JP'),
+                    studentId: document.getElementById('studentId').value,
+                    userName: document.getElementById('userName').value,
+                    description: document.getElementById('description').value,
+                    // In a real app, image data would be sent here
+                };
+
+                console.log('Submission successful:', formData);
+
+                // Show success screen
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
